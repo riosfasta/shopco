@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: {
+    isCustom?: boolean;
+    html?: string;
+    css?: string;
+    title?: string;
+    description?: string;
+    keywords?: string;
+    showHeader?: boolean;
+    showFooter?: boolean;
+    schema?: any;
+    customCode?: any;
+  };
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'Casual — SHOP.CO'}
+  description={customData?.description || 'Shop casual streetwear and essentials.'}
+  keywords={customData?.keywords || ''}
+  activePage="products"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+  schema={customData?.schema || ''}
+  pageCustomCode={customData?.customCode}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <div class="sc-container">
+      <div class="sc-breadcrumb">Home &rsaquo; <strong>Casual</strong></div>
+      <div class="sc-catalog-layout">
+        <aside class="sc-filter-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:1.05rem;">Filters</strong>
+            <span style="color:var(--sc-muted);">⚙</span>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" />
+          <div style="display:grid; gap:10px; font-size:0.9rem; color:var(--sc-muted);">
+            <div style="display:flex; justify-content:space-between;"><span>T-shirts</span><span>&rsaquo;</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Shorts</span><span>&rsaquo;</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Shirts</span><span>&rsaquo;</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Hoodie</span><span>&rsaquo;</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Jeans</span><span>&rsaquo;</span></div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" />
+          <div>
+            <strong style="display:block; margin-bottom:10px;">Price</strong>
+            <input type="range" min="50" max="250" value="180" style="width:100%; accent-color:#000;" />
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;"><span>$50</span><span>$200</span></div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" />
+          <div>
+            <strong style="display:block; margin-bottom:10px;">Colors</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="sc-color-dot" style="background:#00c12b;"></span>
+              <span class="sc-color-dot" style="background:#f50606;"></span>
+              <span class="sc-color-dot" style="background:#f5dd06;"></span>
+              <span class="sc-color-dot" style="background:#f57906;"></span>
+              <span class="sc-color-dot" style="background:#06caf5;"></span>
+              <span class="sc-color-dot" style="background:#063af5;"></span>
+              <span class="sc-color-dot" style="background:#7d06f5;"></span>
+              <span class="sc-color-dot" style="background:#f506a4;"></span>
+              <span class="sc-color-dot" style="background:#ffffff;"></span>
+              <span class="sc-color-dot" style="background:#000000;"></span>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" />
+          <div>
+            <strong style="display:block; margin-bottom:10px;">Size</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="sc-chip">XX-Small</span>
+              <span class="sc-chip">X-Small</span>
+              <span class="sc-chip">Small</span>
+              <span class="sc-chip">Medium</span>
+              <span class="sc-chip active">Large</span>
+              <span class="sc-chip">X-Large</span>
+              <span class="sc-chip">XX-Large</span>
+            </div>
+          </div>
+          <button type="button" class="sc-btn-black" style="width:100%; padding:12px;">Apply Filter</button>
+        </aside>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <h1 style="font-size:1.75rem; font-weight:800;">Casual</h1>
+            <div style="font-size:0.86rem; color:var(--sc-muted);">Showing 1-9 of 100 Products &nbsp;·&nbsp; Sort by: <strong>Most Popular</strong></div>
+          </div>
+          <div class="sc-product-grid-3">
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">👕</span></div>
+              <div class="sc-product-name">Gradient Graphic T-shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★☆</span><span>3.5/5</span></div>
+              <div class="sc-price-row"><span>$145</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">👚</span></div>
+              <div class="sc-product-name">Polo with Tipping Details</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$180</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">🎽</span></div>
+              <div class="sc-product-name">Black Striped T-shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>5.0/5</span></div>
+              <div class="sc-price-row"><span>$120</span><span class="sc-price-old">$150</span><span class="sc-discount-pill">-30%</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">👖</span></div>
+              <div class="sc-product-name">Skinny Fit Jeans</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★☆</span><span>3.5/5</span></div>
+              <div class="sc-price-row"><span>$240</span><span class="sc-price-old">$260</span><span class="sc-discount-pill">-20%</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">👔</span></div>
+              <div class="sc-product-name">Checkered Shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$180</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.2rem;">👕</span></div>
+              <div class="sc-product-name">Sleeve Striped T-shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$130</span><span class="sc-price-old">$160</span><span class="sc-discount-pill">-30%</span></div>
+            </a>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:20px; border-top:1px solid var(--sc-border);">
+            <a href="/products" class="sc-btn-outline" style="padding:8px 16px; border-radius:10px;">← Previous</a>
+            <div style="display:flex; gap:8px; font-size:0.86rem;">
+              <span class="sc-chip active">1</span>
+              <span class="sc-chip">2</span>
+              <span class="sc-chip">3</span>
+              <span class="sc-chip">...</span>
+              <span class="sc-chip">10</span>
+            </div>
+            <a href="/products" class="sc-btn-outline" style="padding:8px 16px; border-radius:10px;">Next →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+</Layout>

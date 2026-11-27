@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: {
+    isCustom?: boolean;
+    html?: string;
+    css?: string;
+    title?: string;
+    description?: string;
+    keywords?: string;
+    showHeader?: boolean;
+    showFooter?: boolean;
+    schema?: any;
+    customCode?: any;
+  };
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'SHOP.CO — Find Clothes That Matches Your Style'}
+  description={customData?.description || 'Browse through our diverse range of meticulously crafted garments.'}
+  keywords={customData?.keywords || ''}
+  activePage="home"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+  schema={customData?.schema || ''}
+  pageCustomCode={customData?.customCode}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <>
+      <section class="sc-hero">
+        <div class="sc-container sc-hero-grid">
+          <div class="sc-hero-copy">
+            <h1 class="sc-hero-title">Find clothes that matches your style</h1>
+            <p class="sc-hero-sub">Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.</p>
+            <a href="/products" class="sc-btn-black">Shop Now</a>
+            <div class="sc-hero-stats">
+              <div class="sc-stat-item"><strong>200+</strong><span>International Brands</span></div>
+              <div class="sc-stat-item"><strong>2,000+</strong><span>High-Quality Products</span></div>
+              <div class="sc-stat-item"><strong>30,000+</strong><span>Happy Customers</span></div>
+            </div>
+          </div>
+          <div class="sc-hero-visual">
+            <div class="sc-hero-showcase">
+              <span style="position:absolute; top:32px; right:32px; font-size:2.8rem; line-height:1;">✦</span>
+              <span style="position:absolute; top:165px; left:28px; font-size:1.7rem; line-height:1;">✦</span>
+              <div style="font-size:4.2rem; margin-bottom:12px;">🧥</div>
+              <strong style="font-size:1.25rem; text-transform:uppercase; letter-spacing:0.04em;">New Season Collection</strong>
+              <span style="color:var(--sc-muted); font-size:0.9rem; margin-top:6px;">Curated Streetwear &amp; Essentials</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sc-brand-bar">
+        <div class="sc-container sc-brand-row">
+          <span>VERSACE</span>
+          <span>ZARA</span>
+          <span>GUCCI</span>
+          <span>PRADA</span>
+          <span>Calvin Klein</span>
+        </div>
+      </section>
+
+      <section class="sc-section">
+        <div class="sc-container">
+          <h2 class="sc-section-title">New Arrivals</h2>
+          <div class="sc-product-grid-4">
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">👕</span></div>
+              <div class="sc-product-name">T-shirt with Tape Details</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$120</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">👖</span></div>
+              <div class="sc-product-name">Skinny Fit Jeans</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★☆</span><span>3.5/5</span></div>
+              <div class="sc-price-row"><span>$240</span><span class="sc-price-old">$260</span><span class="sc-discount-pill">-20%</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">👔</span></div>
+              <div class="sc-product-name">Checkered Shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$180</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">🎽</span></div>
+              <div class="sc-product-name">Sleeve Striped T-shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$130</span><span class="sc-price-old">$160</span><span class="sc-discount-pill">-30%</span></div>
+            </a>
+          </div>
+          <div class="sc-center-cta"><a href="/products" class="sc-btn-outline">View All</a></div>
+        </div>
+      </section>
+
+      <div class="sc-container"><hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" /></div>
+
+      <section class="sc-section">
+        <div class="sc-container">
+          <h2 class="sc-section-title">Top Selling</h2>
+          <div class="sc-product-grid-4">
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">🧥</span></div>
+              <div class="sc-product-name">Vertical Striped Shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>5.0/5</span></div>
+              <div class="sc-price-row"><span>$212</span><span class="sc-price-old">$232</span><span class="sc-discount-pill">-20%</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">👕</span></div>
+              <div class="sc-product-name">Courage Graphic T-shirt</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★☆</span><span>4.0/5</span></div>
+              <div class="sc-price-row"><span>$145</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">🩳</span></div>
+              <div class="sc-product-name">Loose Fit Bermuda Shorts</div>
+              <div class="sc-rating"><span class="sc-stars">★★★☆☆</span><span>3.0/5</span></div>
+              <div class="sc-price-row"><span>$80</span></div>
+            </a>
+            <a href="/product" class="sc-product-card">
+              <div class="sc-product-thumb"><span style="font-size:4.5rem;">👖</span></div>
+              <div class="sc-product-name">Faded Skinny Jeans</div>
+              <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+              <div class="sc-price-row"><span>$210</span></div>
+            </a>
+          </div>
+          <div class="sc-center-cta"><a href="/products" class="sc-btn-outline">View All</a></div>
+        </div>
+      </section>
+
+      <section class="sc-section" style="padding-top:16px;">
+        <div class="sc-container">
+          <div class="sc-dress-box">
+            <h2 class="sc-section-title" style="margin-bottom:32px;">Browse by Dress Style</h2>
+            <div class="sc-dress-grid">
+              <a href="/products" class="sc-dress-card"><span>Casual</span><span style="font-size:3rem;">👕</span></a>
+              <a href="/products" class="sc-dress-card"><span>Formal</span><span style="font-size:3rem;">🤵</span></a>
+            </div>
+            <div class="sc-dress-grid-bottom">
+              <a href="/products" class="sc-dress-card"><span>Party</span><span style="font-size:3rem;">👗</span></a>
+              <a href="/products" class="sc-dress-card"><span>Gym</span><span style="font-size:3rem;">🏋️</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sc-section">
+        <div class="sc-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+            <h2 class="sc-section-title" style="text-align:left; margin:0;">Our Happy Customers</h2>
+            <div style="display:flex; gap:10px; font-size:1.2rem;"><span>←</span><span>→</span></div>
+          </div>
+          <div class="sc-reviews-grid">
+            <article class="sc-review-card">
+              <div class="sc-stars">★★★★★</div>
+              <strong>Sarah M. <span class="sc-verified-dot">✓</span></strong>
+              <p style="margin:0; font-size:0.88rem; color:var(--sc-muted);">"I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."</p>
+            </article>
+            <article class="sc-review-card">
+              <div class="sc-stars">★★★★★</div>
+              <strong>Alex K. <span class="sc-verified-dot">✓</span></strong>
+              <p style="margin:0; font-size:0.88rem; color:var(--sc-muted);">"Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable."</p>
+            </article>
+            <article class="sc-review-card">
+              <div class="sc-stars">★★★★★</div>
+              <strong>James L. <span class="sc-verified-dot">✓</span></strong>
+              <p style="margin:0; font-size:0.88rem; color:var(--sc-muted);">"As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection is diverse and on-point."</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+</Layout>

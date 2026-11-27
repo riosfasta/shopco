@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  product?: any;
+  customData?: any;
+}
+
+const { product, customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={product?.name || customData?.title || 'One Life Graphic T-Shirt — SHOP.CO'}
+  description={product?.description || customData?.description || 'Crafted from a soft and breathable fabric.'}
+  activePage="products"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <div class="sc-container">
+      <div class="sc-breadcrumb">Home &rsaquo; Shop &rsaquo; Men &rsaquo; <strong>T-shirts</strong></div>
+      <div class="sc-detail-layout">
+        <div style="display:grid; grid-template-columns:110px minmax(0,1fr); gap:14px;">
+          <div style="display:grid; gap:12px;">
+            <div class="sc-product-thumb" style="border:1.5px solid #000;"><span style="font-size:2.6rem;">👕</span></div>
+            <div class="sc-product-thumb"><span style="font-size:2.6rem;">🧥</span></div>
+            <div class="sc-product-thumb"><span style="font-size:2.6rem;">🎽</span></div>
+          </div>
+          <div class="sc-product-thumb" style="aspect-ratio:1/1.08;"><span style="font-size:9rem;">👕</span></div>
+        </div>
+
+        <div style="display:grid; gap:16px;">
+          <h1 style="font-size:clamp(1.7rem, 3vw, 2.3rem); font-weight:900; text-transform:uppercase;">One Life Graphic T-Shirt</h1>
+          <div class="sc-rating"><span class="sc-stars">★★★★★</span><span>4.5/5</span></div>
+          <div class="sc-price-row" style="font-size:1.7rem;"><span>$260</span><span class="sc-price-old">$300</span><span class="sc-discount-pill">-40%</span></div>
+          <p style="margin:0; color:var(--sc-muted); font-size:0.94rem;">This graphic t-shirt which is perfect for any occasion. Crafted from a soft and breathable fabric, it offers superior comfort and style.</p>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:4px 0;" />
+          <div>
+            <div style="font-size:0.86rem; color:var(--sc-muted); margin-bottom:8px;">Select Colors</div>
+            <div style="display:flex; gap:12px;">
+              <span class="sc-color-dot" style="background:#4f4631; outline:2px solid #000; outline-offset:2px;"></span>
+              <span class="sc-color-dot" style="background:#314f4a;"></span>
+              <span class="sc-color-dot" style="background:#31344f;"></span>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:4px 0;" />
+          <div>
+            <div style="font-size:0.86rem; color:var(--sc-muted); margin-bottom:8px;">Choose Size</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="sc-chip">Small</span>
+              <span class="sc-chip">Medium</span>
+              <span class="sc-chip active">Large</span>
+              <span class="sc-chip">X-Large</span>
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:4px 0;" />
+          <div style="display:flex; gap:14px; align-items:center;">
+            <div class="sc-stepper"><span>−</span><span>1</span><span>+</span></div>
+            <a href="/cart" class="sc-btn-black" style="flex:1; text-align:center;">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; border-bottom:1px solid var(--sc-border); margin-bottom:24px;">
+        <div style="padding:14px; color:var(--sc-muted);">Product Details</div>
+        <div style="padding:14px; font-weight:700; border-bottom:2px solid #000;">Rating &amp; Reviews</div>
+        <div style="padding:14px; color:var(--sc-muted);">FAQs</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="font-size:1.35rem; font-weight:800;">All Reviews <span style="color:var(--sc-muted); font-weight:500; font-size:0.95rem;">(451)</span></h2>
+        <a href="/contact" class="sc-btn-black" style="padding:10px 22px; font-size:0.84rem;">Write a Review</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:48px;">
+        <article class="sc-review-card">
+          <div class="sc-stars">★★★★★</div>
+          <strong>Samantha D. <span class="sc-verified-dot">✓</span></strong>
+          <p style="margin:0; font-size:0.88rem; color:var(--sc-muted);">"I absolutely love this t-shirt! The design is unique and the fabric feels so comfortable."</p>
+          <span style="font-size:0.78rem; color:var(--sc-muted);">Posted on August 14, 2023</span>
+        </article>
+        <article class="sc-review-card">
+          <div class="sc-stars">★★★★★</div>
+          <strong>Alex M. <span class="sc-verified-dot">✓</span></strong>
+          <p style="margin:0; font-size:0.88rem; color:var(--sc-muted);">"The t-shirt exceeded my expectations! The colors are vibrant and the print quality is top-notch."</p>
+          <span style="font-size:0.78rem; color:var(--sc-muted);">Posted on August 15, 2023</span>
+        </article>
+      </div>
+    </div>
+  )}
+</Layout>

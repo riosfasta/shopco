@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+interface Props { post?: any; customData?: any; }
+const { post, customData } = Astro.props;
+---
+<Layout title={post?.title || customData?.title || 'Article — SHOP.CO'} activePage="blog">
+  <article class="sc-section"><div class="sc-container" style="max-width:780px;"><h1>{post?.title || 'Style Guide'}</h1><div set:html={post?.content || '<p>Editorial content.</p>'} /></div></article>
+</Layout>

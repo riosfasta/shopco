@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+interface Props { customData?: any; }
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+<Layout title={customData?.title || 'Style Journal — SHOP.CO'} activePage="blog" showHeader={customData?.showHeader !== false} showFooter={customData?.showFooter !== false}>
+  {isCustom ? (<><div class="custom-builder-content" set:html={customData?.html || ''} />{customData?.css && <style is:inline set:html={customData.css} />}</>) : (
+    <section class="sc-section"><div class="sc-container"><h1 class="sc-section-title" style="text-align:left;">Style Journal</h1><p style="color:var(--sc-muted);">Lookbooks, seasonal drops, and outfit inspiration.</p></div></section>
+  )}
+</Layout>

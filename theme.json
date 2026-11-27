@@ -1,0 +1,12 @@
+{
+  "name": "Shop.co Fashion Store",
+  "version": "1.0.0",
+  "description": "High-contrast streetwear & fashion e-commerce theme with Hero, Brand Strip, New Arrivals, Top Selling, Dress Style grid, Category Filters, Product Detail & Cart.",
+  "category": "E-Commerce & Fashion",
+  "baseTheme": "custom",
+  "author": "Bugmega",
+  "accentColor": "#000000",
+  "fontHeading": "Plus Jakarta Sans",
+  "fontBody": "Inter",
+  "previewImage": "preview.png"
+}

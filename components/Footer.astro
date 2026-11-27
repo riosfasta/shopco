@@ -1,0 +1,97 @@
+---
+import fs from 'node:fs/promises';
+import { getActiveFooterForTheme, defaultSampleFooters, type FooterConfig } from '../../../data/footers';
+import { getDataFile } from '../../../core/tenantContext';
+
+interface Props {
+  customConfig?: FooterConfig;
+  companyName?: string;
+  year?: number;
+}
+
+const { customConfig, companyName, year = new Date().getFullYear() } = Astro.props;
+
+let siteConfig: any = null;
+try {
+  const raw = await fs.readFile(getDataFile('siteConfig.json'), 'utf-8');
+  siteConfig = JSON.parse(raw);
+} catch {}
+
+const brandName = companyName || siteConfig?.brandName || 'SHOP.CO';
+const tagline = siteConfig?.tagline || 'We have clothes that suits your style and which you’re proud to wear. From women to men.';
+---
+
+<!-- PREVIEW_HTML -->
+<section class="sc-newsletter-wrap">
+  <div class="sc-container">
+    <div class="sc-newsletter-box">
+      <h2>Stay upto date about our latest offers</h2>
+      <form class="sc-newsletter-form" onsubmit="return false;">
+        <input class="sc-newsletter-input" type="email" placeholder="✉  Enter your email address" aria-label="Email address">
+        <button class="sc-newsletter-btn" type="submit">Subscribe to Newsletter</button>
+      </form>
+    </div>
+  </div>
+</section>
+<footer class="sc-footer">
+  <div class="sc-container">
+    <div class="sc-footer-grid">
+      <div>
+        <div class="sc-logo" style="margin-bottom:14px;">{brandName}</div>
+        <p style="margin:0 0 20px; font-size:0.86rem; color:var(--sc-muted); max-width:250px;">{tagline}</p>
+        <div style="display:flex; gap:10px;">
+          <span class="sc-pay-badge" style="border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;">𝕏</span>
+          <span class="sc-pay-badge" style="border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; background:#000; color:#fff;">f</span>
+          <span class="sc-pay-badge" style="border-radius:50%; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center;">◎</span>
+        </div>
+      </div>
+      <div class="sc-footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/products">Features</a></li>
+          <li><a href="/blog">Works</a></li>
+          <li><a href="/contact">Career</a></li>
+        </ul>
+      </div>
+      <div class="sc-footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="/contact">Customer Support</a></li>
+          <li><a href="/cart">Delivery Details</a></li>
+          <li><a href="/about">Terms &amp; Conditions</a></li>
+          <li><a href="/about">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="sc-footer-col">
+        <h4>FAQ</h4>
+        <ul>
+          <li><a href="/contact">Account</a></li>
+          <li><a href="/cart">Manage Deliveries</a></li>
+          <li><a href="/cart">Orders</a></li>
+          <li><a href="/cart">Payments</a></li>
+        </ul>
+      </div>
+      <div class="sc-footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/blog">Free eBooks</a></li>
+          <li><a href="/blog">Development Tutorial</a></li>
+          <li><a href="/blog">How to - Blog</a></li>
+          <li><a href="/blog">Youtube Playlist</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc-footer-bottom">
+      <span>{brandName} © 2000-{year}, All Rights Reserved</span>
+      <div class="sc-pay-badges">
+        <span class="sc-pay-badge">VISA</span>
+        <span class="sc-pay-badge">Mastercard</span>
+        <span class="sc-pay-badge">PayPal</span>
+        <span class="sc-pay-badge">Apple Pay</span>
+        <span class="sc-pay-badge">G Pay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- /PREVIEW_HTML -->

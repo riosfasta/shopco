@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  customData?: any;
+}
+
+const { customData } = Astro.props;
+const isCustom = customData?.isCustom && Boolean(customData?.html);
+---
+
+<Layout
+  title={customData?.title || 'Your Cart — SHOP.CO'}
+  description={customData?.description || 'Review items in your shopping cart.'}
+  activePage="cart"
+  showHeader={customData?.showHeader !== false}
+  showFooter={customData?.showFooter !== false}
+>
+  {isCustom ? (
+    <>
+      <div class="custom-builder-content" set:html={customData?.html || ''} />
+      {customData?.css && <style is:inline set:html={customData.css} />}
+    </>
+  ) : (
+    <div class="sc-container">
+      <div class="sc-breadcrumb">Home &rsaquo; <strong>Cart</strong></div>
+      <h1 style="font-size:2.1rem; font-weight:900; text-transform:uppercase; margin-bottom:24px;">Your Cart</h1>
+      <div class="sc-cart-layout">
+        <div class="sc-panel-box" style="display:grid; gap:18px;">
+          <div style="display:flex; gap:16px; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--sc-border);">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <div class="sc-product-thumb" style="width:96px; height:96px; border-radius:12px;"><span style="font-size:2.5rem;">👕</span></div>
+              <div>
+                <strong style="font-size:1.05rem;">Gradient Graphic T-shirt</strong>
+                <div style="font-size:0.82rem; color:var(--sc-muted);">Size: Large · Color: White</div>
+                <div style="font-size:1.25rem; font-weight:800; margin-top:8px;">$145</div>
+              </div>
+            </div>
+            <div style="display:grid; justify-items:end; gap:18px;">
+              <span style="color:#ff3333; cursor:pointer;">🗑</span>
+              <div class="sc-stepper"><span>−</span><span>1</span><span>+</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:16px; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--sc-border);">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <div class="sc-product-thumb" style="width:96px; height:96px; border-radius:12px;"><span style="font-size:2.5rem;">👔</span></div>
+              <div>
+                <strong style="font-size:1.05rem;">Checkered Shirt</strong>
+                <div style="font-size:0.82rem; color:var(--sc-muted);">Size: Medium · Color: Red</div>
+                <div style="font-size:1.25rem; font-weight:800; margin-top:8px;">$180</div>
+              </div>
+            </div>
+            <div style="display:grid; justify-items:end; gap:18px;">
+              <span style="color:#ff3333; cursor:pointer;">🗑</span>
+              <div class="sc-stepper"><span>−</span><span>1</span><span>+</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:16px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; gap:14px; align-items:center;">
+              <div class="sc-product-thumb" style="width:96px; height:96px; border-radius:12px;"><span style="font-size:2.5rem;">👖</span></div>
+              <div>
+                <strong style="font-size:1.05rem;">Skinny Fit Jeans</strong>
+                <div style="font-size:0.82rem; color:var(--sc-muted);">Size: Large · Color: Blue</div>
+                <div style="font-size:1.25rem; font-weight:800; margin-top:8px;">$240</div>
+              </div>
+            </div>
+            <div style="display:grid; justify-items:end; gap:18px;">
+              <span style="color:#ff3333; cursor:pointer;">🗑</span>
+              <div class="sc-stepper"><span>−</span><span>1</span><span>+</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sc-panel-box" style="display:grid; gap:16px;">
+          <h2 style="font-size:1.25rem; font-weight:800;">Order Summary</h2>
+          <div style="display:flex; justify-content:space-between; color:var(--sc-muted);"><span>Subtotal</span><strong style="color:#000;">$565</strong></div>
+          <div style="display:flex; justify-content:space-between; color:var(--sc-muted);"><span>Discount (-20%)</span><strong style="color:#ff3333;">-$113</strong></div>
+          <div style="display:flex; justify-content:space-between; color:var(--sc-muted);"><span>Delivery Fee</span><strong style="color:#000;">$15</strong></div>
+          <hr style="border:none; border-top:1px solid var(--sc-border); margin:0;" />
+          <div style="display:flex; justify-content:space-between; font-size:1.15rem;"><span>Total</span><strong>$467</strong></div>
+          <div style="display:flex; gap:10px;">
+            <input type="text" placeholder="🏷 Add promo code" style="flex:1; background:var(--sc-surface-muted); border:none; border-radius:999px; padding:12px 16px; font-size:0.88rem;">
+            <button type="button" class="sc-btn-black" style="padding:12px 24px;">Apply</button>
+          </div>
+          <a href="/contact" class="sc-btn-black" style="width:100%; text-align:center;">Go to Checkout →</a>
+        </aside>
+      </div>
+    </div>
+  )}
+</Layout>
